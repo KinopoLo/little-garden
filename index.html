@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Маленький садик</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Экран входа / регистрации -->
+    <div id="login-screen" class="screen">
+        <div class="login-card">
+            <h1>🌸 Маленький садик</h1>
+            <p>Вырасти свой цветок за 3 дня</p>
+            <input type="text" id="loginInput" placeholder="Придумай логин" autocomplete="off">
+            <input type="password" id="passwordInput" placeholder="Пароль">
+            <div class="login-buttons">
+                <button id="btnRegister">Создать садик</button>
+                <button id="btnLogin" class="secondary">Войти</button>
+            </div>
+            <div id="loginError" class="error-msg"></div>
+        </div>
+    </div>
+
+    <!-- Экран игры (изначально скрыт) -->
+    <div id="game-screen" class="screen" style="display: none;">
+        <div class="game-container">
+            <div class="header">
+                <h1>🌸 Маленький садик 🌸</h1>
+                <button id="btnLogout" class="logout-btn">Выйти</button>
+            </div>
+            
+            <!-- Горшочек и цветок -->
+            <div class="pot-area">
+                <div class="pot">
+                    <div class="soil"></div>
+                    <div class="plant" id="plant">
+                        <div class="stem"></div>
+                        <div class="flower-head">
+                            <div class="petal p1"></div>
+                            <div class="petal p2"></div>
+                            <div class="petal p3"></div>
+                            <div class="petal p4"></div>
+                            <div class="petal p5"></div>
+                            <div class="center"></div>
+                        </div>
+                        <div class="leaf leaf-left"></div>
+                        <div class="leaf leaf-right"></div>
+                    </div>
+                </div>
+                <div class="plant-name" id="plantName"></div>
+            </div>
+
+            <!-- Кнопки ухода -->
+            <div class="actions">
+                <button class="action-btn" id="btnWater" title="Полить">
+                    💧<span>Полить</span>
+                </button>
+                <button class="action-btn" id="btnSun" title="Посветить">
+                    ☀️<span>Свет</span>
+                </button>
+                <button class="action-btn" id="btnLove" title="Сказать доброе слово">
+                    💖<span>Любовь</span>
+                </button>
+            </div>
+
+            <!-- Шкалы -->
+            <div class="stats">
+                <div class="stat">
+                    <span>💧 Вода</span>
+                    <div class="bar"><div class="fill" id="waterFill"></div></div>
+                    <span class="limit-info" id="waterLimit"></span>
+                </div>
+                <div class="stat">
+                    <span>☀️ Свет</span>
+                    <div class="bar"><div class="fill" id="sunFill"></div></div>
+                    <span class="limit-info" id="sunLimit"></span>
+                </div>
+                <div class="stat">
+                    <span>💖 Любовь</span>
+                    <div class="bar"><div class="fill" id="loveFill"></div></div>
+                    <span class="limit-info" id="loveLimit"></span>
+                </div>
+            </div>
+
+            <!-- Сообщения -->
+            <div class="message" id="message"></div>
+        </div>
+    </div>
+
+    <!-- Подключаем Supabase SDK -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script>
+    const SUPABASE_URL = 'https://vkmiamyowqexhpuzyzyg.supabase.co/rest/v1/';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InZrbWlhbXlvd3FleGhwdXp5enlnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODE0NDI2NjcsImV4cCI6MjA5NzAxODY2N30.wrs9dqArmCl78bvEAMAzHlBYfS8dhXz2ZNEfBipXadE';
+    window.supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    console.log('✅ Supabase готов');
+</script>
+
+    <!-- Основной скрипт игры -->
+    <script src="script.js"></script>
+</body>
+</html>
